@@ -1,0 +1,184 @@
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+
+body{
+
+font-family:'Nunito',sans-serif;
+
+background-image:url("../assets/images/background.png");
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+min-height:100vh;
+
+}
+
+
+.logo{
+
+font-size:72px;
+
+font-weight:900;
+
+color:#F5EBD3;
+
+text-shadow:
+
+3px 3px 8px rgba(0,0,0,.65);
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+font-size:30px;
+
+font-weight:600;
+
+color:white;
+
+text-align:center;
+
+text-shadow:2px 2px 5px black;
+
+margin:0;
+
+}
+/*=========================
+GAME LOGO
+=========================*/
+
+.game-logo {
+    width: min(45vw, 400px);
+    height: auto;
+    
+    margin-bottom:20px;
+
+    animation:floatLogo 5s ease-in-out infinite;
+
+}
+
+
+/*=========================
+PARCHMENT
+=========================*/
+
+.parchment-panel{
+
+    width: min(600px);
+
+
+    max-width:100%;
+
+    height:400px;
+
+    margin:1px auto 0px;
+
+    background-image:url("../assets/panel/panel.png");
+
+    background-size:100% 100%;
+
+    background-repeat:no-repeat;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:1px;
+
+}
+/*=========================
+WELCOME PANEL
+=========================*/
+
+.welcome-text{
+
+    text-align:center;
+
+    width:100%;
+
+}
+
+.welcome-text h2{
+
+    color:#7A4B14;
+
+    font-size:38px;
+
+    font-weight:900;
+
+    margin-bottom:12px;
+
+    text-shadow:
+        1px 1px 0px rgba(255,255,255,.6);
+
+}
+
+.welcome-text p{
+
+    color:#4B2F18;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    text-shadow:none;
+
+}
+.screen{
+    display:none;
+}
+
+.screen.active{
+    display:flex;
+}
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    min-height: 100vh;
+}
+.overlay {
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.home {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.screen {
+    width: 100%;
+    height: 100vh;
+
+    display: none;
+}
+
+.screen.active {
+    display: flex;
+}

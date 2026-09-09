@@ -1,0 +1,490 @@
+/* ==========================
+   DASHBOARD HEADER
+========================== */
+
+.dashboard-header {
+    position: relative;
+
+    width: min(1500px, 96vw);
+    max-width: 100%;
+
+    min-height: 360px;
+
+    display: grid;
+
+    grid-template-columns:
+        250px
+        1fr
+        150px;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 40px 55px;
+
+    /*
+       The artwork is moved to ::before
+       so the portrait can sit behind it.
+    */
+    background: none;
+}
+
+
+/* ==========================
+   HEADER ARTWORK
+========================== */
+
+.dashboard-header::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        url("../assets/panel/dashboard-header.png");
+
+    background-size: 100% 100%;
+
+    background-repeat: no-repeat;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* ==========================
+   DASHBOARD PORTRAIT
+========================== */
+
+.dashboard-portrait {
+    width: 220px;
+    height: 220px;
+
+    object-fit: cover;
+
+    display: block;
+
+    border-radius: 18px;
+
+    /*
+       Portrait stays in the grid,
+       but behind the header artwork.
+    */
+    position: relative;
+
+    z-index: 1;
+}
+
+
+/* ==========================
+   DASHBOARD INFORMATION
+========================== */
+
+.dashboard-info {
+    min-width: 0;
+
+    width: 100%;
+
+    position: relative;
+
+    z-index: 3;
+}
+
+
+.dashboard-info h2 {
+    margin: 0 0 4px;
+
+    color: #7A4B14;
+
+    font-size:
+        clamp(28px, 3vw, 40px);
+
+    font-weight: 900;
+}
+
+
+.dashboard-info p {
+    margin: 0;
+
+    color: #4B2F18;
+
+    font-size:
+        clamp(17px, 2vw, 24px);
+
+    font-weight: 700;
+}
+
+
+/* ==========================
+   LEVEL
+========================== */
+
+.dashboard-level {
+    min-width: 90px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 3;
+}
+
+
+.dashboard-level h2 {
+    margin: 0;
+
+    font-size:
+        clamp(42px, 5vw, 64px);
+
+    line-height: 1;
+
+    color: #7A4B14;
+
+    /*
+       Move only the level number
+       slightly upward into the badge.
+    */
+    transform: translateY(-65px);
+}
+
+
+/* ==========================
+   XP BAR
+========================== */
+
+.xp-bar {
+    width: 100%;
+
+    height: 18px;
+
+    background: #7c6d56;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-top: 8px;
+
+    margin-bottom: 6px;
+}
+
+
+.xp-fill {
+    width: 65%;
+
+    height: 100%;
+
+    background: #2f8cff;
+}
+
+
+.dashboard-info .xp-text {
+    font-size:
+        clamp(16px, 1.8vw, 22px);
+
+    font-weight: 800;
+}
+
+
+/* ==========================
+   DASHBOARD MENU
+========================== */
+
+.dashboard-menu {
+    width: min(1100px, 94vw);
+
+    max-width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap:
+        clamp(8px, 1.5vw, 18px);
+
+    /*
+       Bring the cards visually closer
+       to the header.
+    */
+    margin-top: -12px;
+}
+
+
+/* ==========================
+   DASHBOARD CARDS
+========================== */
+
+.dashboard-card {
+    width: 100%;
+
+    /*
+       Slightly shorter than before.
+       This is what stops the cards
+       from running off the bottom.
+    */
+    aspect-ratio: 0.72;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 30% 20% 25%;
+
+    background-image:
+        url("../assets/panel/dashboard-card.png");
+
+    background-size: 100% 100%;
+
+    background-repeat: no-repeat;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        filter .25s ease;
+}
+
+
+.dashboard-card:hover {
+    transform:
+        translateY(-6px)
+        scale(1.025);
+
+    filter: brightness(1.05);
+}
+
+
+/* ==========================
+   CARD ICONS
+========================== */
+
+.dashboard-card img {
+    width:
+        clamp(100px, 8vw, 165px);
+
+    height: auto;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+
+    margin: 0;
+}
+
+
+/* ==========================
+   CARD TITLES
+========================== */
+
+.dashboard-card h3 {
+    width: 100%;
+
+    max-width: 90%;
+
+    margin: 0;
+
+    color: #4B2F18;
+
+    font-size:
+        clamp(18px, 2vw, 28px);
+
+    font-weight: 900;
+
+    line-height: 1.05;
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================
+   CARD DESCRIPTIONS
+========================== */
+
+.dashboard-card p {
+    width: 100%;
+
+    max-width: 90%;
+
+    margin: 0;
+
+    color: #5B3414;
+
+    font-size:
+        clamp(11px, 1.15vw, 16px);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================
+   DASHBOARD SCREEN
+========================== */
+
+#dashboard-screen .screen-content {
+    width:
+        min(1200px, 94vw);
+
+    max-width: 100%;
+
+    min-height: 100dvh;
+
+    height: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    /*
+       DO NOT use a negative gap.
+       CSS ignores negative gap values.
+    */
+    gap: 0;
+
+    padding:
+        20px 6px 15px;
+}
+
+
+/* ==========================
+   BACK BUTTON
+========================== */
+
+.dashboard-back-button {
+    position: absolute;
+
+    top: 25px;
+
+    left: 25px;
+
+    padding:
+        10px 20px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+
+/* ==========================
+   TABLET / IPAD
+========================== */
+
+@media (max-width: 850px) {
+
+    .dashboard-header {
+        min-height: 250px;
+
+        grid-template-columns:
+            150px
+            1fr
+            85px;
+
+        gap: 18px;
+
+        padding:
+            30px 35px;
+    }
+
+
+    .dashboard-portrait {
+        width: 125px;
+
+        height: 125px;
+    }
+
+
+    .dashboard-level {
+        min-width: 70px;
+    }
+
+
+    .dashboard-menu {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        margin-top: -8px;
+    }
+}
+
+
+/* ==========================
+   SMALL SCREENS
+========================== */
+
+@media (max-width: 600px) {
+
+    .dashboard-header {
+        min-height: 210px;
+
+        grid-template-columns:
+            100px
+            1fr
+            65px;
+
+        gap: 12px;
+
+        padding:
+            24px 28px;
+    }
+
+
+    .dashboard-portrait {
+        width: 85px;
+
+        height: 85px;
+    }
+
+
+    .dashboard-info h2 {
+        font-size: 25px;
+    }
+
+
+    .dashboard-info p {
+        font-size: 15px;
+    }
+
+
+    .dashboard-level h2 {
+        font-size: 38px;
+    }
+
+
+    .dashboard-menu {
+        margin-top: -5px;
+    }
+}

@@ -1,0 +1,60 @@
+.wood-button{
+    margin:-30px auto 0;
+
+    width:650px;
+    max-width:85%;
+
+    aspect-ratio:1.4/1;
+
+    border:none;
+
+    cursor:pointer;
+
+    background-image:url("../assets/buttons/button-primary.png");
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:center;
+
+    background-color:transparent;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transition:.25s;
+
+}
+
+.wood-button:hover{
+
+    transform:translateY(-6px) scale(1.03);
+
+}
+
+.wood-button:active{
+
+    transform:scale(.97);
+
+}
+
+.wood-button span{
+
+    font-family:'Nunito',sans-serif;
+
+    font-size:40px;
+
+    font-weight:1000;
+
+    color:#FFF8EA;
+
+    text-shadow:
+        2px 2px 4px rgba(0,0,0,.8);
+
+    letter-spacing:1px;
+
+}
+.wood-button{
+
+margin: -100px auto;
+
+}

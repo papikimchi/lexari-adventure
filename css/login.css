@@ -1,0 +1,346 @@
+/* ==========================
+   LOGIN SCREEN
+========================== */
+
+.login-panel {
+
+    width: min(1050px, 88vw);
+
+    /*
+       Responsive height instead of a fixed height.
+       Keeps the parchment proportional to the screen.
+    */
+    height: min(520px, 72vh);
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: clamp(35px, 6vh, 60px)
+             clamp(30px, 5vw, 60px)
+             clamp(15px, 3vh, 30px);
+
+    gap: 3px;
+
+}
+
+
+/* ==========================
+   HEADING
+========================== */
+
+.login-panel .welcome-text {
+
+    margin: 0;
+
+    padding: 0;
+
+    text-align: center;
+
+}
+
+.login-panel .welcome-text h2 {
+
+    font-size: clamp(24px, 3vw, 30px);
+
+    line-height: 1.1;
+
+    margin: 0 0 4px;
+
+    color: #7A4B14;
+
+}
+
+.login-panel .welcome-text p {
+
+    font-size: clamp(17px, 2.2vw, 21px);
+
+    line-height: 1.1;
+
+    margin: 0;
+
+    color: #4B2F18;
+
+}
+
+
+/* ==========================
+   DROPDOWN
+========================== */
+
+.student-select {
+
+    width: min(380px, 60%);
+
+    margin-top: 5px;
+
+}
+
+#student-select {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 10px 14px;
+
+    font-size: clamp(16px, 2vw, 18px);
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-family: "Nunito", sans-serif;
+
+}
+
+
+/* ==========================
+   CHARACTER PROFILE
+========================== */
+
+.student-profile {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 1px;
+
+    margin-top: 3px;
+
+}
+
+
+/* ==========================
+   STUDENT NAME
+========================== */
+
+.student-profile h3 {
+
+    font-size: clamp(24px, 3vw, 30px);
+
+    line-height: 1.05;
+
+    color: #7A4B14;
+
+    margin: 0;
+
+    font-weight: 900;
+
+}
+
+
+/* ==========================
+   CLASS
+========================== */
+
+.student-profile p {
+
+    font-size: clamp(17px, 2vw, 20px);
+
+    line-height: 1.05;
+
+    color: #4B2F18;
+
+    font-weight: 700;
+
+    margin: 0;
+
+}
+
+
+/* ==========================
+   CONTINUE BUTTON
+========================== */
+
+.login-actions {
+
+    margin-top: 14px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 100%;
+
+}
+
+
+/* ==========================
+   LOGIN LOGO
+========================== */
+
+#login-screen .game-logo {
+
+    width: min(20vw, 150px);
+
+    margin-bottom: -20px;
+
+}
+
+
+/* ==========================
+   LOGIN CONTENT
+========================== */
+
+#login-screen .screen-content {
+
+    justify-content: center;
+
+    gap: 0;
+
+}
+
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+.navigation {
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 20px;
+
+    z-index: 1000;
+
+}
+
+
+/* ==========================
+   RETURN BUTTON
+========================== */
+
+.back-button {
+
+    position: absolute;
+
+    top: 35px;
+
+    left: 35px;
+
+    padding: 10px 18px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    background: #7A4B14;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    font-family: "Nunito", sans-serif;
+
+    transition: .2s;
+
+}
+
+.back-button:hover {
+
+    transform: translateY(-2px);
+
+    filter: brightness(1.1);
+
+}
+
+
+/* ==========================
+   STUDENT PORTRAIT
+========================== */
+
+.student-portrait {
+
+    width: 120px;
+    height: 120px;
+
+    object-fit: cover;
+
+    border-radius: 18px;
+
+    border: 4px solid #7A4B14;
+
+    background: #d9c7a4;
+
+}
+
+
+/* ==========================
+   PORTRAIT + FRAME
+========================== */
+
+.student-avatar {
+
+    position: relative;
+
+    width: 140px;
+    height: 140px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0;
+
+}
+
+.student-avatar .student-portrait {
+
+    width: 108px;
+    height: 108px;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    background: #d9c7a4;
+
+}
+
+.portrait-frame {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================
+   HIDE LEVEL
+========================== */
+
+#login-screen .student-profile p:last-child {
+
+    display: none;
+
+}

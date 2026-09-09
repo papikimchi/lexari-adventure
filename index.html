@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lexari Adventure</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/screens.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/stars.css">
+    <link rel="stylesheet" href="css/skills.css">
+    <link rel="stylesheet" href="css/character.css">
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <!-- HOME SCREEN -->
+
+    <section id="home-screen" class="screen active">
+
+        <div class="home">
+
+            <img
+                src="assets/logos/lexari-logo.png"
+                alt="Lexari Adventure"
+                class="game-logo">
+
+            <div class="parchment-panel">
+
+                <div class="welcome-text">
+
+                    <h2>Welcome, Adventurer!</h2>
+
+                    <p>Every day has a new challenge.</p>
+
+                </div>
+
+            </div>
+
+            <button class="wood-button" id="begin-adventure">
+
+                <span>Begin Adventure!</span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+ <section id="login-screen" class="screen">
+
+    <button class="back-button" id="back-to-home">
+        ← Return
+    </button>
+
+    <div class="screen-content">
+
+        <img
+            src="assets/logos/lexari-logo.png"
+            alt="Lexari Adventure"
+            class="game-logo">
+
+        <div class="parchment-panel login-panel">
+
+            <div class="welcome-text">
+
+                <h2>Who's Adventuring Today?</h2>
+
+                <p>Choose your hero to continue.</p>
+
+            </div>
+
+            <div class="student-select">
+
+                <select id="student-select">
+
+                    <option value="" selected disabled>Select your name...</option>
+
+                  
+                </select>
+
+            </div>
+
+            <div class="student-profile">
+
+                <div class="student-avatar">
+                    <img
+                        src="assets/panel/portrait-frame.png"
+                        class="portrait-frame"
+                        alt="">
+                        
+                    <img
+                        id="student-portrait"
+                        class="student-portrait"
+                        src="assets/characters/default-character.png"
+                        alt="Student Portrait">
+                </div>
+                <h3 id="student-name">
+
+                    Student Name
+
+                </h3>
+
+                <p id="student-class">
+
+                    Dancing Dinosaurs
+
+                </p>
+
+                <p id="student-level">
+
+                    Level 7
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="login-actions">
+
+            <button class="wood-button" id="continue-button" disabled>
+
+                <span>Continue</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="dashboard-screen" class="screen">
+
+    <div class="screen-content">
+
+        <!-- ==========================
+             PLAYER HEADER
+        ========================== -->
+
+        <div class="dashboard-header">
+
+            <img
+                id="dashboard-portrait"
+                class="dashboard-portrait"
+                src="assets/characters/default-character.png"
+                alt="Portrait">
+
+            <div class="dashboard-info">
+
+                <h2 id="dashboard-name">
+                    Student Name
+                </h2>
+
+                <p id="dashboard-title">
+                    Explorer
+                </p>
+
+                <div class="xp-bar">
+
+                    <div
+                        id="xp-fill"
+                        class="xp-fill">
+                    </div>
+
+                </div>
+
+                <p id="dashboard-xp">
+                    450 / 700 XP
+                </p>
+
+            </div>
+
+            <div class="dashboard-level">
+
+                <p>Level</p>
+
+                <h2 id="dashboard-level">
+                    7
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================
+             DASHBOARD BUTTONS
+        ========================== -->
+        
+            <button
+                id="dashboard-login-button"
+                class="dashboard-back-button">
+                ← Login
+            </button>
+
+        <div class="dashboard-menu">
+
+            <div class="dashboard-card" id="stars-card">
+
+                <img src="assets/icons/star1.png" alt="Stars">
+
+                <h3>Earn Stars</h3>
+
+                <p>Complete today's adventure.</p>
+
+            </div>
+
+            <div class="dashboard-card" id="skills-card">
+
+                <img src="assets/icons/skills.png" alt="Skills">
+
+                <h3>Skills</h3>
+
+                <p>Improve your abilities.</p>
+
+            </div>
+
+            <div class="dashboard-card" id="character-card">
+
+                <img src="assets/icons/shield.png" alt="Character">
+
+                <h3>Character</h3>
+
+                <p>View your progress.</p>
+
+            </div>
+
+            <div class="dashboard-card" id="journal-card">
+
+                <img src="assets/icons/journal.png" alt="Journal">
+
+                <h3>Journal</h3>
+
+                <p>Your adventure log.</p>
+
+            </div>
+
+        </div>
+        
+
+    </div>
+
+</section>
+<section id="stars-screen" class="screen">
+
+    <div class="screen-content">
+
+        <div class="stars-container">
+
+            <div class="stars-title">
+                <img
+                    src="assets/panel/section-header.png"
+                    alt=""
+                >
+                <h1>Quest Complete</h1>
+            </div>
+
+            <div class="parchment-panel stars-panel">
+
+                <p class="stars-question">
+                    How many stars did you earn today?
+                </p>
+
+                <div class="star-selector">
+
+                    <button class="star" data-value="1">
+                        <img src="assets/icons/star.png" alt="1 star">
+                    </button>
+
+                    <button class="star" data-value="2">
+                        <img src="assets/icons/star.png" alt="2 stars">
+                    </button>
+
+                    <button class="star" data-value="3">
+                        <img src="assets/icons/star.png" alt="3 stars">
+                    </button>
+
+                    <button class="star" data-value="4">
+                        <img src="assets/icons/star.png" alt="4 stars">
+                    </button>
+
+                    <button class="star" data-value="5">
+                        <img src="assets/icons/star.png" alt="5 stars">
+                    </button>
+
+                </div>
+
+                <div class="reward-preview">
+
+                    <p>Reward</p>
+
+                    <h2 id="reward-xp">
+                        +10 XP
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="login-actions">
+
+                <button id="claim-stars" class="wood-button" disabled>
+                    <span>Complete Quest</span>
+                </button>
+
+                <button id="back-dashboard" class="back-button">
+                    ← Back
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="skills-screen" class="screen">
+
+    <div class="screen-content">
+
+        <!-- SCREEN TITLE -->
+
+        <div class="skills-heading">
+
+            <h1>⚔️ My Skills</h1>
+
+            <p>
+                Which skill did you improve today?
+            </p>
+
+        </div>
+
+
+        <!-- MAIN SKILLS PANEL -->
+
+        <div class="parchment-panel stars-panel skills-panel">
+
+            <div class="skill-selector" id="skill-selector">
+
+                <button class="skill-selector-button" id="skill-selector-button">
+
+                    <img
+                        id="selected-skill-icon"
+                        src="assets/icons/speaking.png"
+                        alt=""
+                    >
+
+                    <span id="selected-skill-name">
+                        Speaking
+                    </span>
+
+                    <span class="skill-selector-arrow">
+                        ▼
+                    </span>
+
+                </button>
+
+
+                <div class="skill-selector-menu" id="skill-selector-menu">
+
+                    <button class="skill-option" data-skill="speaking">
+                        <img src="assets/icons/speaking.png" alt="">
+                        <span>Speaking</span>
+                    </button>
+
+                    <button class="skill-option" data-skill="listening">
+                        <img src="assets/icons/listening.png" alt="">
+                        <span>Listening</span>
+                    </button>
+
+                    <button class="skill-option" data-skill="reading">
+                        <img src="assets/icons/reading.png" alt="">
+                        <span>Reading</span>
+                    </button>
+
+                    <button class="skill-option" data-skill="writing">
+                        <img src="assets/icons/writing.png" alt="">
+                        <span>Writing</span>
+                    </button>
+
+                    <button class="skill-option" data-skill="phonics">
+                        <img src="assets/icons/phonics.png" alt="">
+                        <span>Phonics</span>
+                    </button>
+
+                    <button class="skill-option" data-skill="numeracy">
+                        <img src="assets/icons/numeracy.png" alt="">
+                        <span>Numeracy</span>
+                    </button>
+
+                    <button class="skill-option" data-skill="dodgeball">
+                        <img src="assets/icons/dodgeball.png" alt="">
+                        <span>Dodgeball</span>
+                    </button>
+
+                    <button class="skill-option" data-skill="lifeSkills">
+                        <img src="assets/icons/life-skills.png" alt="">
+                        <span>Life Skills</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="reward-preview">
+
+                <div id="skill-icon" class="skill-icon">
+                    🎤
+                </div>
+
+                <h2 id="skill-name">
+                    Speaking
+                </h2>
+
+                <p>Current Rank</p>
+
+                <h2 id="skill-rank">
+                    4
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTION -->
+
+        <div class="skills-actions">
+
+            <button
+                id="improve-skill"
+                class="wood-button">
+
+                <span>I Improved!</span>
+
+            </button>
+
+        </div>
+
+
+        <button
+            id="back-dashboard-skills"
+            class="back-button">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+</section>
+<!-- ==========================
+     QUEST COMPLETE POPUP
+========================== -->
+
+<div id="quest-popup" class="quest-popup">
+
+    <div class="quest-popup-content">
+
+        <h1 id="quest-popup-title">
+            ⚔️ Skill Improved! ⚔️
+        </h1>
+
+        <p id="quest-message">
+            Your skill has grown!
+        </p>
+
+        <h2 id="quest-xp">
+            Speaking — Rank 5
+        </h2>
+
+    </div>
+
+</div>
+
+<section id="character-screen" class="screen">
+
+    <button
+        class="back-button"
+        id="back-dashboard-character">
+
+        ← Dashboard
+
+    </button>
+
+     <button
+        id="back-dashboard-character"
+        class="dashboard-back-button">
+        ← Dashboard
+    </button>
+
+    <div class="screen-content">
+
+        <h1 class="hero-title">
+
+            Hero Record
+
+        </h1>
+
+        <div class="hero-layout">
+
+          <div class="hero-profile">
+
+                <img
+                    id="character-portrait"
+                    class="character-portrait"
+                    src="assets/characters/default-character.png"
+                    alt="Hero Portrait">
+
+                <div class="character-information">
+
+                    <h2 id="character-name">
+                        Student Name
+                    </h2>
+
+                    <p id="character-title">
+                        Explorer
+                    </p>
+
+                    <p id="character-level">
+                        Level 5
+                    </p>
+
+                    <p>
+                        ⭐
+                        <span id="character-stars">0</span>
+                        Stars
+                    </p>
+
+                    <p id="character-xp">
+                        0 / 100 XP
+                    </p>
+
+                    <div class="character-xp-bar">
+
+                        <div
+                            id="character-xp-fill"
+                            class="character-xp-fill">
+                        </div>
+
+                    </div>
+
+                    <p id="character-xp-remaining">
+                        0 XP until next level
+                    </p>
+
+                    <p>
+                        Rank:
+                        <span id="character-rank">
+                            Bronze Adventurer
+                        </span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="hero-progress">
+
+                Progress
+
+            </div>
+
+            <div class="hero-stats">
+
+                Adventure Skills
+
+            </div>
+
+            <div class="hero-skill-list">
+
+               <div
+                    id="character-skills"
+                    class="character-skills">
+                </div>
+            </div>
+
+            <div class="hero-history">
+
+                Recent Adventures
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/students.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/character.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
