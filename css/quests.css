@@ -1,0 +1,326 @@
+/* ==========================
+   QUESTS
+   iPad landscape first (4:3-ish, e.g. 1024x768 to 1366x1024).
+   Uses Pi's existing artwork and palette:
+   walnut / oak / parchment / forest / royal / gold / cream.
+   Everything scales with viewport height so the whole quest
+   fits one iPad screen with no scrolling.
+========================== */
+
+#quests-screen .screen-content {
+    width: min(1180px, 97vw);
+    height: 100dvh;
+    padding: 1.5dvh 1vw;
+    gap: 1.2dvh;
+    justify-content: center;
+}
+
+/* ---------- Heading banner (section-header artwork) ---------- */
+
+.quests-heading {
+    width: min(780px, 82vw);
+    aspect-ratio: 5.2 / 1;
+    min-height: 92px;
+    background-image: url("../assets/panel/section-header.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2.2% 12% 3.2%;
+}
+
+.quests-heading h1 {
+    color: var(--cream);
+    font-size: clamp(30px, 4.6dvh, 50px);
+    font-weight: 900;
+    line-height: 1.05;
+    text-shadow: 2px 3px 5px rgba(0,0,0,.85);
+}
+
+.quests-heading p {
+    color: #F5C542;
+    font-size: clamp(15px, 2.3dvh, 24px);
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.85);
+}
+
+/* ---------- Main panel (star-panel dark wood artwork) ---------- */
+
+.quest-panel {
+    width: min(1020px, 95vw);
+    height: min(600px, 74dvh);
+    min-height: 430px;
+    background-image: url("../assets/panel/star-panel.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5% 7% 4%;
+}
+
+#quest-board,
+#quest-play,
+#quest-result {
+    width: 100%;
+}
+
+/* ---------- Skill choice cards (dashboard-card artwork) ---------- */
+
+.quest-skill-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1.6vw, 22px);
+    width: 100%;
+}
+
+.quest-skill-card {
+    aspect-ratio: 0.66;
+    max-height: 56dvh;
+    border: none;
+    background-color: transparent;
+    background-image: url("../assets/panel/dashboard-card.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 24% 16% 20%;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform .2s ease, filter .2s ease;
+}
+
+.quest-skill-card:hover,
+.quest-skill-card:active {
+    transform: translateY(-6px) scale(1.025);
+    filter: brightness(1.06);
+}
+
+.quest-skill-card img {
+    width: 72%;
+    max-height: 46%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 5px rgba(90,62,43,.45));
+}
+
+.quest-skill-card h3 {
+    color: #4B2F18;
+    font-size: clamp(22px, 3.6dvh, 36px);
+    font-weight: 900;
+    line-height: 1.05;
+}
+
+.quest-skill-rank {
+    color: #7A4B14;
+    font-size: clamp(14px, 2.1dvh, 21px);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.quest-skill-card.quest-done {
+    opacity: .78;
+    filter: saturate(.75);
+}
+
+/* ---------- Quest play ---------- */
+
+#quest-title {
+    color: var(--cream);
+    font-size: clamp(26px, 4.2dvh, 42px);
+    font-weight: 900;
+    text-align: center;
+    text-shadow: 2px 3px 5px rgba(0,0,0,.8);
+}
+
+#quest-progress {
+    color: #F5C542;
+    font-size: clamp(17px, 2.6dvh, 25px);
+    font-weight: 900;
+    text-align: center;
+    margin: .6dvh 0 1dvh;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.8);
+}
+
+#quest-prompt {
+    color: var(--parchment);
+    font-size: clamp(22px, 3.4dvh, 34px);
+    font-weight: 900;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.8);
+}
+
+#quest-display {
+    color: #F5C542;
+    font-size: clamp(40px, 7dvh, 76px);
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 2px;
+    line-height: 1.12;
+    margin: 1.2dvh 0;
+    overflow-wrap: anywhere;
+    text-shadow:
+        0 0 14px rgba(245,197,66,.35),
+        3px 3px 6px rgba(0,0,0,.85);
+}
+
+#quest-built {
+    min-height: 5.4dvh;
+    color: #BFE3B4;
+    font-size: clamp(30px, 5.4dvh, 54px);
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.8);
+}
+
+#quest-choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(10px, 1.8dvh, 20px);
+    margin-top: 1dvh;
+}
+
+.quest-choice {
+    min-width: clamp(92px, 13dvh, 140px);
+    min-height: clamp(76px, 11dvh, 112px);
+    padding: 12px 24px;
+    border: 4px solid var(--oak);
+    border-radius: 22px;
+    background: linear-gradient(180deg, var(--cream), var(--parchment));
+    box-shadow:
+        0 5px 0 var(--walnut),
+        0 10px 18px rgba(0,0,0,.4);
+    color: #4B2F18;
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(30px, 4.8dvh, 48px);
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
+}
+
+.quest-choice:hover:not(:disabled),
+.quest-choice:active:not(:disabled) {
+    transform: translateY(-4px) scale(1.03);
+    filter: brightness(1.05);
+}
+
+.quest-choice-big {
+    font-size: clamp(56px, 9.5dvh, 96px);
+    min-width: clamp(124px, 18dvh, 184px);
+    min-height: clamp(104px, 14dvh, 144px);
+}
+
+.quest-tile-used {
+    opacity: .3;
+}
+
+.quest-correct {
+    background: linear-gradient(180deg, #DCEED2, #BFE3B4);
+    border-color: var(--forest);
+}
+
+.quest-wrong {
+    background: linear-gradient(180deg, #F6D9CE, #EFC0AE);
+    border-color: #B4552D;
+}
+
+#quest-feedback {
+    min-height: 4dvh;
+    color: var(--cream);
+    font-size: clamp(20px, 3.2dvh, 32px);
+    font-weight: 900;
+    text-align: center;
+    margin-top: 1.4dvh;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.85);
+}
+
+/* ---------- Wooden action buttons (button-primary artwork) ---------- */
+
+.quest-actions {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 1.6dvh;
+    flex-wrap: wrap;
+}
+
+.quest-action-button {
+    min-width: clamp(210px, 30dvh, 300px);
+    height: clamp(60px, 8.5dvh, 88px);
+    border: none;
+    background-color: transparent;
+    background-image: url("../assets/buttons/button-primary.png");
+    /* The artwork has transparent margins; zoom to the wooden plank. */
+    background-size: 104% 300%;
+    background-repeat: no-repeat;
+    background-position: center 52%;
+    color: #FFF8EA;
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(22px, 3.4dvh, 34px);
+    font-weight: 900;
+    letter-spacing: .5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.85);
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
+}
+
+.quest-action-button:hover,
+.quest-action-button:active {
+    filter: brightness(1.08);
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* ---------- Result ---------- */
+
+#quest-result {
+    text-align: center;
+}
+
+#quest-result-title {
+    color: var(--cream);
+    font-size: clamp(38px, 6.5dvh, 64px);
+    font-weight: 900;
+    text-shadow: 3px 3px 6px rgba(0,0,0,.85);
+}
+
+#quest-result-text {
+    color: #F5C542;
+    font-size: clamp(23px, 3.8dvh, 38px);
+    font-weight: 900;
+    margin: 1.6dvh 0 1dvh;
+    text-shadow: 2px 2px 5px rgba(0,0,0,.85);
+}
+
+/* ---------- iPad portrait / smaller screens ---------- */
+
+@media (orientation: portrait) {
+    .quest-panel {
+        height: min(680px, 76dvh);
+        padding: 9% 8% 7%;
+    }
+    .quest-skill-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .quest-skill-card {
+        max-height: 32dvh;
+    }
+}
+
+@media (max-width: 640px) {
+    .quests-heading {
+        width: 96vw;
+    }
+    .quest-choice-big {
+        min-width: 100px;
+        min-height: 108px;
+    }
+}
