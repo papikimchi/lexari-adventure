@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="css/stars.css">
     <link rel="stylesheet" href="css/skills.css">
     <link rel="stylesheet" href="css/character.css">
+    <link rel="stylesheet" href="css/quests.css">
 
 </head>
 
@@ -248,11 +249,11 @@
 
             <div class="dashboard-card" id="journal-card">
 
-                <img src="assets/icons/journal.png" alt="Journal">
+                <img src="assets/icons/journal.png" alt="Quests">
 
-                <h3>Journal</h3>
+                <h3>Quests</h3>
 
-                <p>Your adventure log.</p>
+                <p>Choose a quest and level up!</p>
 
             </div>
 
@@ -472,6 +473,74 @@
     </div>
 
 </section>
+<section id="quests-screen" class="screen">
+
+    <div class="screen-content">
+
+        <div class="quests-heading">
+            <h1>⚔️ Choose Your Quest!</h1>
+            <p>Pick what you want to level up today.</p>
+        </div>
+
+        <div class="parchment-panel quest-panel">
+
+            <div id="quest-board">
+                <div class="quest-skill-row">
+                    <button class="quest-skill-card" data-skill="reading">
+                        <img src="assets/icons/reading.png" alt="">
+                        <h3>Reading</h3>
+                        <p class="quest-skill-rank">Rank 1</p>
+                    </button>
+                    <button class="quest-skill-card" data-skill="writing">
+                        <img src="assets/icons/writing.png" alt="">
+                        <h3>Writing</h3>
+                        <p class="quest-skill-rank">Rank 1</p>
+                    </button>
+                    <button class="quest-skill-card" data-skill="phonics">
+                        <img src="assets/icons/phonics.png" alt="">
+                        <h3>Spelling</h3>
+                        <p class="quest-skill-rank">Rank 1</p>
+                    </button>
+                    <button class="quest-skill-card" data-skill="numeracy">
+                        <img src="assets/icons/numeracy.png" alt="">
+                        <h3>Numeracy</h3>
+                        <p class="quest-skill-rank">Rank 1</p>
+                    </button>
+                </div>
+                <div class="quest-actions">
+                    <button id="quest-back" class="quest-action-button">← Dashboard</button>
+                </div>
+            </div>
+
+            <div id="quest-play" style="display:none">
+                <h2 id="quest-title">Quest</h2>
+                <p id="quest-progress"></p>
+                <p id="quest-prompt"></p>
+                <div id="quest-display"></div>
+                <div id="quest-built"></div>
+                <div id="quest-choices"></div>
+                <p id="quest-feedback"></p>
+                <div class="quest-actions">
+                    <button id="quest-speak" class="quest-action-button">🔊 Listen</button>
+                    <button id="quest-next" class="quest-action-button" style="display:none">Next ➜</button>
+                </div>
+            </div>
+
+            <div id="quest-result" style="display:none">
+                <h2 id="quest-result-title">Quest Complete!</h2>
+                <p id="quest-result-text"></p>
+                <div class="quest-actions">
+                    <button id="quest-again" class="quest-action-button">Play Again</button>
+                    <button id="quest-result-back" class="quest-action-button">← Dashboard</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 <!-- ==========================
      QUEST COMPLETE POPUP
 ========================== -->
@@ -504,12 +573,6 @@
 
         ← Dashboard
 
-    </button>
-
-     <button
-        id="back-dashboard-character"
-        class="dashboard-back-button">
-        ← Dashboard
     </button>
 
     <div class="screen-content">
@@ -620,6 +683,7 @@
 <script src="js/navigation.js"></script>
 <script src="js/character.js"></script>
 <script src="js/app.js"></script>
+<script src="js/quests.js"></script>
 
 </body>
 
