@@ -12,6 +12,7 @@ const dashboardScreen = document.getElementById("dashboard-screen");
 const starsScreen = document.getElementById("stars-screen");
 const skillsScreen = document.getElementById("skills-screen");
 const characterScreen = document.getElementById("character-screen");
+const questsScreen = document.getElementById("quests-screen");
 
 
 // ---------- Buttons ----------
@@ -23,6 +24,7 @@ const continueButton = document.getElementById("continue-button");
 const starsCard = document.getElementById("stars-card");
 const skillsCard = document.getElementById("skills-card");
 const characterCard = document.getElementById("character-card");
+const journalCard = document.getElementById("journal-card");
 
 const backDashboardButton = document.getElementById("back-dashboard");
 const backSkills = document.getElementById("back-dashboard-skills");
@@ -117,6 +119,18 @@ starsCard.addEventListener("click", () => {
     Navigation.change(
         dashboardScreen,
         starsScreen
+    );
+
+});
+
+
+journalCard.addEventListener("click", () => {
+
+    openQuestBoard();
+
+    Navigation.change(
+        dashboardScreen,
+        questsScreen
     );
 
 });
