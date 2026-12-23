@@ -569,104 +569,56 @@
 
 <section id="character-screen" class="screen">
 
-    <button
-        class="back-button"
-        id="back-dashboard-character">
-
+    <button class="back-button" id="back-dashboard-character">
         ← Dashboard
-
     </button>
 
-    <div class="screen-content">
+    <div class="screen-content hero-record-content">
 
-        <h1 class="hero-title">
-
-            Hero Record
-
-        </h1>
+        <h1 class="hero-title">⚜ Hero Record ⚜</h1>
 
         <div class="hero-layout">
 
-          <div class="hero-profile">
-
-                <img
-                    id="character-portrait"
-                    class="character-portrait"
-                    src="assets/characters/default-character.png"
-                    alt="Hero Portrait">
-
+            <div class="hero-panel hero-profile">
+                <img id="character-portrait" class="character-portrait"
+                     src="assets/characters/default-character.png"
+                     alt="Hero Portrait">
                 <div class="character-information">
-
-                    <h2 id="character-name">
-                        Student Name
-                    </h2>
-
-                    <p id="character-title">
-                        Explorer
-                    </p>
-
-                    <p id="character-level">
-                        Level 5
-                    </p>
-
-                    <p>
-                        ⭐
-                        <span id="character-stars">0</span>
-                        Stars
-                    </p>
-
-                    <p id="character-xp">
-                        0 / 100 XP
-                    </p>
-
-                    <div class="character-xp-bar">
-
-                        <div
-                            id="character-xp-fill"
-                            class="character-xp-fill">
-                        </div>
-
+                    <h2 id="character-name">Student Name</h2>
+                    <p class="character-title-line">the <span id="character-title">Explorer</span></p>
+                    <div class="hero-stat-rows">
+                        <p><span>🛡️ Level</span><strong id="character-level">5</strong></p>
+                        <p><span>⭐ Total Stars</span><strong id="character-stars">0</strong></p>
+                        <p><span>⚡ Total XP</span><strong id="character-total-xp">0</strong></p>
+                        <p><span>🏆 Total Power</span><strong id="character-power">0</strong></p>
                     </div>
-
-                    <p id="character-xp-remaining">
-                        0 XP until next level
-                    </p>
-
-                    <p>
-                        Rank:
-                        <span id="character-rank">
-                            Bronze Adventurer
-                        </span>
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="hero-progress">
-
-                Progress
-
-            </div>
-
-            <div class="hero-stats">
-
-                Adventure Skills
-
-            </div>
-
-            <div class="hero-skill-list">
-
-               <div
-                    id="character-skills"
-                    class="character-skills">
                 </div>
             </div>
 
-            <div class="hero-history">
+            <div class="hero-panel hero-progress">
+                <h3 class="hero-panel-title">Level Progress</h3>
+                <p class="hero-progress-level" id="character-progress-level">Level 5</p>
+                <div class="character-xp-bar">
+                    <div id="character-xp-fill" class="character-xp-fill"></div>
+                </div>
+                <p class="hero-progress-xp" id="character-xp">0 / 100 XP</p>
+                <p class="hero-progress-remaining" id="character-xp-remaining">0 XP until next level</p>
+                <p class="hero-rank-line">Rank: <span id="character-rank">Bronze Adventurer</span></p>
+            </div>
 
-                Recent Adventures
+            <div class="hero-panel hero-stats">
+                <h3 class="hero-panel-title">Character Stats</h3>
+                <div id="character-radar" class="character-radar"></div>
+            </div>
 
+            <div class="hero-panel hero-skill-list">
+                <h3 class="hero-panel-title">Skills</h3>
+                <div id="character-skills" class="character-skills"></div>
+            </div>
+
+            <div class="hero-panel hero-history">
+                <h3 class="hero-panel-title">Strongest Skills</h3>
+                <div id="character-promotions" class="character-promotions"></div>
             </div>
 
         </div>
