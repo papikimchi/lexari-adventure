@@ -15,6 +15,34 @@
     justify-content: center;
 }
 
+/* ---------- Top-left back button ---------- */
+
+.quest-top-back {
+    position: absolute;
+    top: 2dvh;
+    left: 2vw;
+    z-index: 20;
+    min-width: 112px;
+    min-height: 50px;
+    padding: 9px 20px;
+    border: 3px solid var(--gold);
+    border-radius: 16px;
+    background: #7A4B14;
+    box-shadow: 0 5px 0 var(--walnut), 0 10px 18px rgba(0,0,0,.4);
+    color: #FFF8EA;
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(19px, 2.8dvh, 25px);
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
+}
+
+.quest-top-back:hover,
+.quest-top-back:active {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+}
+
 /* ---------- Heading banner (section-header artwork) ---------- */
 
 .quests-heading {
@@ -52,7 +80,7 @@
 
 .quest-panel {
     width: min(1020px, 95vw);
-    height: min(600px, 74dvh);
+    height: min(640px, 80dvh);
     min-height: 430px;
     background-image: url("../assets/panel/star-panel.png");
     background-size: 100% 100%;
@@ -61,7 +89,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 5% 7% 4%;
+    padding: 3% 6% 2.5%;
 }
 
 #quest-board,
@@ -113,7 +141,8 @@
 
 .quest-skill-card h3 {
     color: #4B2F18;
-    font-size: clamp(22px, 3.6dvh, 36px);
+    font-size: clamp(19px, 3dvh, 29px);
+    overflow-wrap: anywhere;
     font-weight: 900;
     line-height: 1.05;
 }
@@ -134,7 +163,7 @@
 
 #quest-title {
     color: var(--cream);
-    font-size: clamp(26px, 4.2dvh, 42px);
+    font-size: clamp(21px, 3.3dvh, 33px);
     font-weight: 900;
     text-align: center;
     text-shadow: 2px 3px 5px rgba(0,0,0,.8);
@@ -142,16 +171,19 @@
 
 #quest-progress {
     color: #F5C542;
-    font-size: clamp(17px, 2.6dvh, 25px);
+    font-size: clamp(16px, 2.4dvh, 23px);
     font-weight: 900;
     text-align: center;
-    margin: .6dvh 0 1dvh;
+    margin: .4dvh 0 .6dvh;
     text-shadow: 2px 2px 4px rgba(0,0,0,.8);
 }
 
 #quest-prompt {
+    max-width: 94%;
+    margin: 0 auto;
+    overflow-wrap: break-word;
     color: var(--parchment);
-    font-size: clamp(22px, 3.4dvh, 34px);
+    font-size: clamp(20px, 3.1dvh, 31px);
     font-weight: 900;
     text-align: center;
     text-shadow: 2px 2px 4px rgba(0,0,0,.8);
@@ -159,40 +191,49 @@
 
 #quest-display {
     color: #F5C542;
-    font-size: clamp(40px, 7dvh, 76px);
+    font-size: clamp(34px, 5.4dvh, 58px);
     font-weight: 900;
     text-align: center;
     letter-spacing: 2px;
     line-height: 1.12;
-    margin: 1.2dvh 0;
-    overflow-wrap: anywhere;
+    max-width: 94%;
+    margin: .8dvh auto;
+    overflow-wrap: break-word;
     text-shadow:
         0 0 14px rgba(245,197,66,.35),
         3px 3px 6px rgba(0,0,0,.85);
 }
 
 #quest-built {
-    min-height: 5.4dvh;
+    max-width: 94%;
+    margin: 0 auto;
+    overflow-wrap: break-word;
+    min-height: 4.6dvh;
     color: #BFE3B4;
-    font-size: clamp(30px, 5.4dvh, 54px);
+    font-size: clamp(23px, 4dvh, 40px);
     font-weight: 900;
     text-align: center;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     text-shadow: 2px 2px 4px rgba(0,0,0,.8);
 }
 
 #quest-choices {
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: clamp(10px, 1.8dvh, 20px);
-    margin-top: 1dvh;
+    gap: clamp(8px, 1.3dvh, 14px);
+    margin-top: .7dvh;
 }
 
 .quest-choice {
+    flex: 1 1 26%;
+    max-width: 340px;
     min-width: clamp(92px, 13dvh, 140px);
-    min-height: clamp(76px, 11dvh, 112px);
-    padding: 12px 24px;
+    min-height: clamp(72px, 10.5dvh, 104px);
+    padding: 10px 16px;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
     border: 4px solid var(--oak);
     border-radius: 22px;
     background: linear-gradient(180deg, var(--cream), var(--parchment));
@@ -201,7 +242,7 @@
         0 10px 18px rgba(0,0,0,.4);
     color: #4B2F18;
     font-family: 'Nunito', sans-serif;
-    font-size: clamp(30px, 4.8dvh, 48px);
+    font-size: clamp(26px, 4.2dvh, 42px);
     font-weight: 900;
     cursor: pointer;
     transition: transform .15s ease, filter .15s ease;
@@ -214,9 +255,33 @@
 }
 
 .quest-choice-big {
-    font-size: clamp(56px, 9.5dvh, 96px);
-    min-width: clamp(124px, 18dvh, 184px);
-    min-height: clamp(104px, 14dvh, 144px);
+    font-size: clamp(48px, 8dvh, 80px);
+    min-width: clamp(108px, 15dvh, 156px);
+    min-height: clamp(88px, 12dvh, 120px);
+}
+
+.quest-choice-long {
+    font-size: clamp(24px, 3.8dvh, 38px);
+}
+
+.quest-tile {
+    flex: 0 1 auto;
+    min-width: clamp(56px, 8dvh, 84px);
+    min-height: clamp(54px, 7.8dvh, 80px);
+    padding: 7px 13px;
+    border-width: 3px;
+    border-radius: 16px;
+    font-size: clamp(23px, 3.7dvh, 37px);
+}
+
+.quest-tile.quest-choice-long {
+    font-size: clamp(19px, 3dvh, 30px);
+}
+
+/* Long sentences shrink so they stay inside the panel. */
+#quest-display.quest-display-long {
+    font-size: clamp(25px, 4.1dvh, 43px);
+    letter-spacing: 1px;
 }
 
 .quest-tile-used {
@@ -234,12 +299,12 @@
 }
 
 #quest-feedback {
-    min-height: 4dvh;
+    min-height: 3.6dvh;
     color: var(--cream);
     font-size: clamp(20px, 3.2dvh, 32px);
     font-weight: 900;
     text-align: center;
-    margin-top: 1.4dvh;
+    margin-top: .9dvh;
     text-shadow: 2px 2px 4px rgba(0,0,0,.85);
 }
 
@@ -249,13 +314,13 @@
     display: flex;
     justify-content: center;
     gap: 18px;
-    margin-top: 1.6dvh;
+    margin-top: 1dvh;
     flex-wrap: wrap;
 }
 
 .quest-action-button {
-    min-width: clamp(210px, 30dvh, 300px);
-    height: clamp(60px, 8.5dvh, 88px);
+    min-width: clamp(216px, 30dvh, 304px);
+    height: clamp(62px, 8.6dvh, 90px);
     border: none;
     background-color: transparent;
     background-image: url("../assets/buttons/button-primary.png");
@@ -265,7 +330,7 @@
     background-position: center 52%;
     color: #FFF8EA;
     font-family: 'Nunito', sans-serif;
-    font-size: clamp(22px, 3.4dvh, 34px);
+    font-size: clamp(23px, 3.4dvh, 34px);
     font-weight: 900;
     letter-spacing: .5px;
     text-shadow: 2px 2px 4px rgba(0,0,0,.85);
