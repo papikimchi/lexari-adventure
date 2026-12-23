@@ -1,207 +1,317 @@
 /* ==========================
    HERO RECORD
+   One iPad screen, no scrolling: the grid has a fixed
+   height and every panel clips its contents, with small
+   lettering so nothing spills out. Panels are parchment
+   with walnut borders in the site's palette; proportions
+   follow Pi's reference sheet.
 ========================== */
 
-.hero-title{
-
-    color:#5B3414;
-
-    font-size:48px;
-
-    margin-bottom:20px;
-
+.hero-record-content {
+    height: 100dvh;
+    justify-content: flex-start;
+    gap: .8dvh;
+    padding: 1dvh 1vw;
 }
 
-.hero-layout{
+.hero-title {
+    color: #FFF8EA;
+    font-size: clamp(24px, 3.8dvh, 38px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.1;
+    text-shadow: 2px 3px 6px rgba(0,0,0,.75);
+}
 
-    width:min(1100px,95vw);
-
-    display:grid;
-
-    gap:20px;
-
-    grid-template-columns:2fr 1.3fr;
-
+.hero-layout {
+    width: min(1120px, 97vw);
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    gap: 1.2dvh 1vw;
+    grid-template-columns: 1.55fr 1fr;
+    grid-template-rows: 29% 53% 12%;
     grid-template-areas:
-
-    "profile progress"
-    "stats skills"
-    "history history";
-
+        "profile progress"
+        "stats skills"
+        "history history";
 }
 
-.hero-profile,
-.hero-progress,
-.hero-stats,
-.hero-skill-list,
-.hero-history{
-
-    background-image:url("../assets/panel/card-panel.png");
-
-    background-size:100% 100%;
-
-    background-repeat:no-repeat;
-
-    min-height:220px;
-
-    padding:35px;
-
+.hero-panel {
+    /* Pi's gem panel artwork, sliced so the frame keeps its
+       shape at every panel size and the parchment fills. */
+    background: transparent;
+    border: solid transparent;
+    border-width: clamp(20px, 3.4dvh, 32px) clamp(20px, 3vw, 36px);
+    border-image: url("../assets/panel/hero-panel.webp") 23% fill / 1 / 0 stretch;
+    padding: .6dvh .8vw;
+    color: #4B2F18;
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden;
+    min-height: 0;
 }
 
-.hero-profile{
-
-    grid-area:profile;
-
+.hero-panel-title {
+    margin: 0 0 .6dvh;
+    text-align: center;
+    color: #2F5233;
+    font-size: clamp(16px, 2.5dvh, 24px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.1;
 }
 
-.hero-progress{
-
-    grid-area:progress;
-
-}
-
-.hero-stats{
-
-    grid-area:stats;
-
-}
-
-.hero-skill-list{
-
-    grid-area:skills;
-
-}
-
-.hero-history{
-
-    grid-area:history;
-
-    min-height:150px;
-
-}
-
-/* ==========================
-   HERO PROFILE
-========================== */
+/* ---------- Profile (top left) ---------- */
 
 .hero-profile {
-
-    display:flex;
-
-    align-items:center;
-
-    gap:30px;
-
+    grid-area: profile;
+    display: flex;
+    align-items: center;
+    gap: 1.6vw;
 }
 
 .character-portrait {
-
-    width:180px;
-    height:180px;
-
-    object-fit:cover;
-
-    border-radius:16px;
-
+    height: 100%;
+    max-height: 21dvh;
+    aspect-ratio: 0.85;
+    object-fit: cover;
+    border: 3px solid var(--walnut);
+    border-radius: 12px;
+    background: #d9c7a4;
+    flex: none;
 }
 
 .character-information {
-
-    text-align:left;
-
+    text-align: left;
+    flex: 1;
+    min-width: 0;
 }
 
 .character-information h2 {
-
-    margin:0 0 5px;
-
-    color:#5B3414;
-
-    font-size:32px;
-
+    margin: 0;
+    color: #2F5233;
+    font-size: clamp(24px, 3.6dvh, 36px);
+    font-weight: 900;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
 }
 
-.character-information p {
-
-    margin:6px 0;
-
-    color:#4B2F18;
-
-    font-weight:bold;
-
+.character-title-line {
+    margin: 0 0 .4dvh;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(14px, 2.1dvh, 19px);
+    color: #7A4B14;
 }
 
-/* ==========================
-   HERO RECORD DATA
-========================== */
+.hero-stat-rows p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: .15dvh 0;
+    font-size: clamp(14px, 2.2dvh, 20px);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.hero-stat-rows strong {
+    font-size: clamp(16px, 2.6dvh, 24px);
+    color: #2F5233;
+}
+
+/* ---------- Level progress (top right) ---------- */
+
+.hero-progress {
+    grid-area: progress;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-progress-level {
+    margin: .3dvh 0 .8dvh;
+    font-size: clamp(20px, 3.1dvh, 29px);
+    font-weight: 900;
+    line-height: 1.1;
+}
 
 .character-xp-bar {
-
     width: 100%;
-    height: 16px;
-
-    background: rgba(0, 0, 0, 0.15);
-
-    border-radius: 10px;
-
+    height: clamp(16px, 2.7dvh, 25px);
+    background: rgba(90, 62, 43, .25);
+    border: 2px solid var(--walnut);
+    border-radius: 8px;
     overflow: hidden;
-
-    margin: 10px 0;
 }
-
 
 .character-xp-fill {
-
     width: 0%;
-
     height: 100%;
-
-    background: #5b7f35;
-
-    border-radius: 10px;
-
-    transition: width 0.4s ease;
-
+    background: linear-gradient(180deg, #6FA05A, #4F7A4D);
+    transition: width .4s ease;
 }
 
+.hero-progress-xp {
+    margin: .8dvh 0 0;
+    font-size: clamp(17px, 2.7dvh, 25px);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.hero-progress-remaining {
+    margin: .3dvh 0 0;
+    font-weight: 800;
+    font-size: clamp(14px, 2.1dvh, 19px);
+    color: #7A4B14;
+}
+
+.hero-rank-line {
+    margin: .8dvh 0 0;
+    font-weight: 900;
+    font-size: clamp(15px, 2.3dvh, 21px);
+    color: #2F5233;
+}
+
+/* ---------- Radar stats (middle left) ---------- */
+
+.hero-stats {
+    grid-area: stats;
+    display: flex;
+    flex-direction: column;
+}
+
+.character-radar {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.character-radar svg {
+    height: 100%;
+    max-width: 100%;
+    width: auto;
+}
+
+.radar-ring {
+    fill: rgba(79, 122, 77, .07);
+    stroke: rgba(90, 62, 43, .45);
+    stroke-width: 1;
+}
+
+.radar-axis {
+    stroke: rgba(90, 62, 43, .4);
+    stroke-width: 1;
+}
+
+.radar-shape {
+    fill: rgba(79, 122, 77, .45);
+    stroke: #2F5233;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.radar-dot { fill: #2F5233; }
+
+.radar-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    fill: #4B2F18;
+}
+
+.radar-scale {
+    font-family: 'Nunito', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    fill: rgba(75, 47, 24, .65);
+}
+
+/* ---------- Skills list (middle right) ---------- */
+
+.hero-skill-list {
+    grid-area: skills;
+    display: flex;
+    flex-direction: column;
+}
 
 .character-skills {
-
+    flex: 1;
+    min-height: 0;
     display: flex;
-
     flex-direction: column;
-
-    gap: 6px;
-
-    padding: 10px;
+    justify-content: space-between;
 }
-
 
 .character-skill-row {
-
     display: flex;
-
-    justify-content: space-between;
-
     align-items: center;
-
-    padding: 6px 10px;
-
-    border-bottom: 1px solid rgba(80, 50, 20, 0.25);
-
+    gap: 10px;
+    padding: .3dvh 4px;
+    border-bottom: 1px solid rgba(80, 50, 20, .22);
+    font-size: clamp(15px, 2.4dvh, 22px);
+    font-weight: 800;
+    line-height: 1.1;
 }
 
+.character-skill-row img {
+    width: clamp(21px, 3.2dvh, 31px);
+    height: clamp(21px, 3.2dvh, 31px);
+    object-fit: contain;
+    flex: none;
+}
 
 .character-skill-name {
-
-    font-weight: 600;
-
+    flex: 1;
+    text-align: left;
 }
 
-
 .character-skill-rank {
+    min-width: 1.9em;
+    text-align: center;
+    padding: .05em .35em;
+    border-radius: 999px;
+    background: #2F5233;
+    color: #FFF8EA;
+    font-weight: 900;
+}
 
-    font-weight: bold;
+/* ---------- Strongest skills (bottom wide panel) ---------- */
 
-    font-size: 20px;
+.hero-history {
+    grid-area: history;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.character-promotions {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    font-size: clamp(16px, 2.6dvh, 24px);
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.character-promotions .promo-rank { color: #2F5233; }
+
+/* Portrait iPad: stack, still one screen */
+@media (orientation: portrait) {
+    .hero-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: 24% 17% 30% 20% 9%;
+        grid-template-areas:
+            "profile"
+            "progress"
+            "stats"
+            "skills"
+            "history";
+    }
 }
