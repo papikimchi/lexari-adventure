@@ -1,12 +1,18 @@
 // ===============================
 // Quests
 // Students choose a skill, prove it in a 5-question quest,
-// and level up automatically when they pass (4+ first-try correct).
-// Difficulty follows the student's rank in that skill:
-//   Ranks 1-3   Stage 1  age 5 start: CVC words (cat, dog, sun)
-//   Ranks 4-6   Stage 2  blends/digraphs, sight words (ship, frog, tree)
-//   Ranks 7-9   Stage 3  grade 1: long vowels, sentences (cake, rabbit)
-//   Ranks 10+   Stage 4  grade 2: bigger words, comprehension
+// and level up automatically when they pass (at least 4 of 5
+// correct on the first try). Five stages, one per rank,
+// starting from rank 4 as the base:
+//   Rank 4   Stage 1  short-vowel CVC words (cat, bed, pig)
+//   Rank 5   Stage 2  blends and digraphs (black, chair, fish)
+//   Rank 6   Stage 3  long vowels, silent e (cake, bike, home)
+//   Rank 7   Stage 4  soft c/g, r-controlled, longer words (city, bird)
+//   Rank 8+  Stage 5  grade 2 multisyllable words (elephant, library)
+// Word banks come mainly from the class K2 phonics cards
+// (K2_B_W_Phonics), with a few new words added that follow
+// the same phonetic focus at each stage. Sentences grow
+// longer and harder at every stage.
 // ===============================
 
 const QUEST_SKILLS = {
@@ -17,45 +23,127 @@ const QUEST_SKILLS = {
 };
 
 const QUEST_WORDS = {
+    // Stage 1 (rank 4): short vowels, CVC — from the cards,
+    // plus pan, pen, pot, run, sun, web in the same pattern.
     1: [
-        ["cat","🐱"],["dog","🐶"],["pig","🐷"],["sun","☀️"],["bus","🚌"],
-        ["egg","🥚"],["bed","🛏️"],["cup","☕"],["hat","🎩"],["fox","🦊"],
-        ["hen","🐔"],["cow","🐄"],["bee","🐝"],["ant","🐜"],["jam","🍓"],
-        ["box","📦"],["map","🗺️"],["net","🥅"],["top","🌀"],["bat","🦇"]
+        ["cat","🐱"],["cap","🧢"],["can","🥫"],["bat","🦇"],["bag","👜"],
+        ["bed","🛏️"],["bib","👶"],["box","📦"],["bug","🐛"],["bus","🚌"],
+        ["cub","🐻"],["cup","☕"],["dog","🐶"],["doll","🪆"],["duck","🦆"],
+        ["egg","🥚"],["fin","🦈"],["fox","🦊"],["gum","🍬"],["ham","🍖"],
+        ["hat","🎩"],["hen","🐔"],["hop","🐰"],["hot","🔥"],["jam","🍓"],
+        ["jet","✈️"],["jug","🏺"],["keg","🛢️"],["kit","🧰"],["leg","🦵"],
+        ["lip","👄"],["log","🪵"],["man","👨"],["map","🗺️"],["mat","🧘"],
+        ["mop","🧹"],["mud","🟤"],["mug","🍵"],["pan","🍳"],["pen","🖊️"],
+        ["pig","🐷"],["pot","🍲"],["run","🏃"],["sun","☀️"],["web","🕸️"]
     ],
+    // Stage 2 (rank 5): blends and digraphs — from the cards,
+    // plus ship, shop, frog, tree, star, swim in the same focus.
     2: [
-        ["ship","🚢"],["fish","🐟"],["frog","🐸"],["star","⭐"],["tree","🌳"],
-        ["bird","🐦"],["duck","🦆"],["milk","🥛"],["hand","✋"],["book","📚"],
-        ["moon","🌙"],["rain","🌧️"],["snow","❄️"],["bear","🐻"],["lion","🦁"],
-        ["jump","🤸"],["swim","🏊"],["king","👑"],["ring","💍"],["boat","⛵"]
+        ["black","⚫"],["blanket","🛏️"],["branch","🌿"],["brick","🧱"],["bread","🍞"],
+        ["bridge","🌉"],["chair","🪑"],["cheese","🧀"],["chick","🐤"],["chicken","🐔"],
+        ["chin","😊"],["clock","🕐"],["cloud","☁️"],["clown","🤡"],["crab","🦀"],
+        ["crayon","🖍️"],["crown","👑"],["fish","🐟"],["flag","🚩"],["flower","🌸"],
+        ["flute","🪈"],["fruit","🍎"],["fridge","🧊"],["friend","🧑‍🤝‍🧑"],["glasses","👓"],
+        ["globe","🌍"],["glove","🧤"],["grapes","🍇"],["grass","🌱"],["king","🤴"],
+        ["milk","🥛"],["ship","🚢"],["shop","🏪"],["frog","🐸"],["tree","🌳"],
+        ["star","⭐"],["swim","🏊"],["jump","🤸"],["duck","🦆"],["hand","✋"]
     ],
+    // Stage 3 (rank 6): long vowels and silent e — from the cards,
+    // plus name, game, ride, nose, rain, train, read, boat, beach.
     3: [
-        ["cake","🍰"],["bike","🚲"],["home","🏠"],["train","🚂"],["beach","🏖️"],
-        ["night","🌃"],["rabbit","🐰"],["garden","🌻"],["school","🏫"],["friend","🧑‍🤝‍🧑"],
-        ["window","🪟"],["yellow","🟡"],["monkey","🐵"],["tiger","🐯"],["apple","🍎"],
-        ["happy","😊"],["water","💧"],["horse","🐴"],["plane","✈️"],["smile","😄"]
+        ["cake","🍰"],["cape","🦸"],["cane","🦯"],["coat","🧥"],["cone","🍦"],
+        ["cube","🟦"],["bike","🚲"],["bone","🦴"],["home","🏠"],["hope","🌈"],
+        ["hose","🚿"],["huge","🐘"],["ice","🧊"],["kite","🪁"],["lake","🏞️"],
+        ["lion","🦁"],["mane","🧡"],["mate","🧑‍🤝‍🧑"],["mice","🐭"],["mine","⛏️"],
+        ["mule","🫏"],["name","🏷️"],["game","🎮"],["ride","🚴"],["nose","👃"],
+        ["rain","🌧️"],["train","🚂"],["read","📖"],["boat","⛵"],["beach","🏖️"],
+        ["baby","👶"],["goat","🐐"],["gold","🥇"],["gate","🚪"],["light","💡"],
+        ["night","🌃"],["leaf","🍃"],["lemon","🍋"],["key","🔑"],["bee","🐝"]
     ],
+    // Stage 4 (rank 7): soft c/g, r-controlled vowels, longer
+    // card words, plus garden, rabbit, window, yellow, tiger.
     4: [
+        ["city","🏙️"],["circle","⭕"],["circus","🎪"],["cereal","🥣"],["celery","🥬"],
+        ["giant","🧌"],["giraffe","🦒"],["gems","💎"],["gym","🏋️"],["bird","🐦"],
+        ["girl","👧"],["horse","🐴"],["monkey","🐵"],["money","💰"],["dolphin","🐬"],
+        ["elephant","🐘"],["jacket","🧥"],["jellyfish","🪼"],["concert","🎵"],["garden","🌻"],
+        ["rabbit","🐰"],["window","🪟"],["yellow","🟡"],["tiger","🐯"],["apple","🍎"],
+        ["happy","😊"],["water","💧"],["school","🏫"],["mouth","👄"],["lunch","🍱"],
+        ["koala","🐨"],["insects","🐜"],["igloo","🧊"],["guitar","🎸"],["farmer","🧑‍🌾"],
+        ["park","🌳"],["shark","🦈"],["fork","🍴"],["corn","🌽"],["storm","⛈️"]
+    ],
+    // Stage 5 (rank 8+): grade 2 multisyllable words — card words
+    // like alphabet and gingerbread, plus adventure-story words.
+    5: [
+        ["alphabet","🔤"],["astronaut","🧑‍🚀"],["blanket","🛏️"],["blossoms","🌸"],["gingerbread","🍪"],
         ["dragon","🐉"],["castle","🏰"],["treasure","💎"],["morning","🌅"],["thunder","⛈️"],
-        ["picture","🖼️"],["library","📖"],["journey","🧭"],["surprise","🎁"],["together","🤝"],
-        ["remember","🧠"],["question","❓"],["adventure","🗺️"],["butterfly","🦋"],["elephant","🐘"],
-        ["rainbow","🌈"],["mountain","⛰️"],["penguin","🐧"],["dinosaur","🦕"],["umbrella","☂️"]
+        ["picture","🖼️"],["library","📖"],["journey","🧭"],["together","🤝"],["remember","🧠"],
+        ["question","❓"],["adventure","🗺️"],["butterfly","🦋"],["rainbow","🌈"],["mountain","⛰️"],
+        ["penguin","🐧"],["dinosaur","🦕"],["umbrella","☂️"],["elephant","🐘"],["jellyfish","🪼"],
+        ["banana","🍌"],["camera","📷"],["holiday","🏖️"],["computer","💻"],["hospital","🏥"],
+        ["volcano","🌋"],["kangaroo","🦘"],["crocodile","🐊"],["helicopter","🚁"],["watermelon","🍉"],
+        ["chocolate","🍫"],["strawberry","🍓"],["pineapple","🍍"],["vegetable","🥕"],["alligator","🐊"]
     ]
 };
 
+// Sentences grow longer at every stage:
+// stage 1: 4-5 words, stage 2: 5-6, stage 3: 6-7,
+// stage 4: 7-8, stage 5: 8-10 with joining words.
 const QUEST_SENTENCES = {
-    1: ["I see a cat.", "The dog is big.", "I can run.", "The sun is hot.", "I like jam.", "The pig is pink."],
-    2: ["The frog can jump.", "I see a big tree.", "The bird can fly.", "We swim in the rain.", "The king has a ring.", "I drink cold milk."],
-    3: ["The rabbit hops in the garden.", "My friend rides a bike.", "We play at the beach.", "The monkey likes yellow bananas.", "I smile at school.", "The train goes home at night."],
-    4: ["The dragon guards the castle treasure.", "We read books together in the library.", "Thunder rumbled over the mountain.", "The butterfly surprised us in the morning.", "Remember to bring your umbrella.", "Our journey begins with a question."]
+    1: ["I see a cat.", "The dog is big.", "I can run fast.", "The sun is hot.", "I like jam.", "The pig is pink."],
+    2: ["The black cat can jump high.", "I see a frog in the grass.", "The fish can swim in the pool.", "My friend has a red crayon.", "The clown has a big crown.", "We drink milk with our bread."],
+    3: ["The baby goat plays by the lake.", "I ride my bike to the beach.", "The lion has a big mane.", "We read a book at home tonight.", "The train goes over the bridge slowly.", "My mate has a kite and a cake."],
+    4: ["The giraffe eats leaves in the garden.", "My friend rides a bike to school every day.", "The monkey eats a banana by the window.", "We play in the sand at the beach together.", "The dolphin jumps high over the blue water.", "A yellow bird sings in the tall tree."],
+    5: ["The dragon guards the treasure in the old castle.", "We read adventure books together in the quiet library.", "A butterfly lands on a flower in the warm morning.", "Please remember to bring your umbrella because it may rain.", "Our journey begins with a map and a big question.", "The elephant and the giraffe drink water by the mountain."]
+};
+
+// Missing-word writing questions are curated so only one choice
+// makes a sensible, correct sentence.
+const QUEST_MISSING_WORD = {
+    1: [
+        { sentence: "I ___ a cat.", answer: "see", choices: ["see", "is", "can"] },
+        { sentence: "The dog ___ big.", answer: "is", choices: ["is", "are", "am"] },
+        { sentence: "I ___ run fast.", answer: "can", choices: ["can", "is", "see"] },
+        { sentence: "The sun is ___.", answer: "hot", choices: ["hot", "cat", "run"] },
+        { sentence: "The pig is ___.", answer: "pink", choices: ["pink", "dog", "jump"] }
+    ],
+    2: [
+        { sentence: "The black cat can ___ high.", answer: "jump", choices: ["jump", "tree", "big"] },
+        { sentence: "The fish can swim in the ___.", answer: "pool", choices: ["pool", "jump", "cold"] },
+        { sentence: "My friend has a red ___.", answer: "crayon", choices: ["crayon", "swim", "grass"] },
+        { sentence: "The clown has a big ___.", answer: "crown", choices: ["crown", "milk", "jump"] },
+        { sentence: "We drink milk with our ___.", answer: "bread", choices: ["bread", "frog", "black"] }
+    ],
+    3: [
+        { sentence: "The baby goat plays by the ___.", answer: "lake", choices: ["lake", "bike", "happy"] },
+        { sentence: "I ride my bike to the ___.", answer: "beach", choices: ["beach", "monkey", "night"] },
+        { sentence: "The lion has a big ___.", answer: "mane", choices: ["mane", "window", "train"] },
+        { sentence: "We read a book at ___ tonight.", answer: "home", choices: ["home", "rabbit", "yellow"] },
+        { sentence: "My mate has a kite and a ___.", answer: "cake", choices: ["cake", "swim", "gold"] }
+    ],
+    4: [
+        { sentence: "The giraffe eats leaves in the ___.", answer: "garden", choices: ["garden", "bike", "happy"] },
+        { sentence: "My friend rides a ___ to school every day.", answer: "bike", choices: ["bike", "beach", "smile"] },
+        { sentence: "The monkey eats a banana by the ___.", answer: "window", choices: ["window", "train", "yellow"] },
+        { sentence: "The dolphin jumps high over the blue ___.", answer: "water", choices: ["water", "monkey", "night"] },
+        { sentence: "A yellow bird sings in the tall ___.", answer: "tree", choices: ["tree", "rabbit", "lunch"] }
+    ],
+    5: [
+        { sentence: "The dragon guards the treasure in the old ___.", answer: "castle", choices: ["castle", "morning", "together"] },
+        { sentence: "We read adventure books together in the quiet ___.", answer: "library", choices: ["library", "thunder", "dragon"] },
+        { sentence: "A butterfly lands on a flower in the warm ___.", answer: "morning", choices: ["morning", "umbrella", "picture"] },
+        { sentence: "Please remember to bring your umbrella because it may ___.", answer: "rain", choices: ["rain", "journey", "castle"] },
+        { sentence: "Our journey begins with a map and a big ___.", answer: "question", choices: ["question", "butterfly", "morning"] }
+    ]
 };
 
 function questStageForRank(rank) {
     const r = Math.max(1, Number(rank) || 1);
-    if (r <= 3) return 1;
-    if (r <= 6) return 2;
-    if (r <= 9) return 3;
-    return 4;
+    if (r <= 4) return 1;
+    if (r === 5) return 2;
+    if (r === 6) return 3;
+    if (r === 7) return 4;
+    return 5;
 }
 
 function questShuffle(list, rng) {
@@ -71,11 +159,12 @@ function questPick(list, n, rng) {
     return questShuffle(list, rng).slice(0, n);
 }
 
-// Simple numeracy, same stages:
+// Simple numeracy, same five stages (rank 4 is the base):
 //   Stage 1  count 1-5, tap the number
 //   Stage 2  count to 10, picture addition, number after
-//   Stage 3  grade 1: add/subtract within 20, missing number
-//   Stage 4  grade 2: within 100, groups (early multiplication), word problems
+//   Stage 3  add/subtract within 10, number before/after
+//   Stage 4  grade 1: within 20, missing number
+//   Stage 5  grade 2: within 100, groups (early multiplication), word problems
 function buildNumeracyQuestions(stage, rng) {
     const questions = [];
     const num = (min, max) => min + Math.floor(rng() * (max - min + 1));
@@ -120,6 +209,20 @@ function buildNumeracyQuestions(stage, rng) {
                     `What number comes after ${n}?`, n + 1);
             }
         } else if (stage === 3) {
+            if (i % 3 === 0) {
+                const a = num(2, 6), b = num(1, 4);
+                add("Add the numbers.", `${a} + ${b} = ___`,
+                    `${a} plus ${b} equals what?`, a + b);
+            } else if (i % 3 === 1) {
+                const a = num(5, 10), b = num(1, 4);
+                add("Take away.", `${a} − ${b} = ___`,
+                    `${a} take away ${b} equals what?`, a - b);
+            } else {
+                const n = num(3, 10);
+                add("What number comes before?", `___, ${n}`,
+                    `What number comes before ${n}?`, n - 1);
+            }
+        } else if (stage === 4) {
             if (i % 3 === 0) {
                 const a = num(4, 12), b = num(2, 8);
                 add("Add the numbers.", `${a} + ${b} = ___`,
@@ -177,8 +280,10 @@ function buildQuest(skill, rank, rng = Math.random) {
         if (skill === "reading") {
             if (stage >= 3 && i % 2 === 1) {
                 const sentence = stage === 3
-                    ? `I see a ${word}.`
-                    : `The ${word} is amazing!`;
+                    ? `I see a ${word} today.`
+                    : stage === 4
+                        ? `The ${word} is near the school.`
+                        : `I can see a ${word} and it makes me smile.`;
                 questions.push({
                     type: "choice",
                     prompt: "Read the sentence. Tap the picture.",
@@ -228,32 +333,28 @@ function buildQuest(skill, rank, rng = Math.random) {
             }
         } else if (skill === "writing") {
             const sentence = sentences[i];
-            const parts = sentence.replace(".", "").split(" ");
+            const parts = sentence.replace(/\.$/, "").split(" ");
             if (i % 2 === 0) {
+                // The full stop is its own tile, so punctuation
+                // is part of building the sentence.
                 questions.push({
                     type: "build",
-                    prompt: "Build the sentence.",
+                    prompt: "Build the sentence. Do not forget the full stop.",
                     display: "✏️",
                     speak: sentence,
-                    tiles: questShuffle(parts, rng),
-                    answer: parts.join(" "),
+                    tiles: questShuffle([...parts, "."], rng),
+                    answer: sentence,
                     sentence: true
                 });
             } else {
-                const pos = Math.floor(rng() * parts.length);
-                const missing = parts[pos];
-                const pool = [...new Set([
-                    ...QUEST_WORDS[stage].map(w => w[0]),
-                    "I", "the", "a", "is", "can", "see", "like", "we", "my", "in", "on", "at"
-                ])].filter(w => w.toLowerCase() !== missing.toLowerCase());
-                const distractors = questPick(pool, 2, rng);
+                const item = questPick(QUEST_MISSING_WORD[stage], 1, rng)[0];
                 questions.push({
                     type: "choice",
                     prompt: "Which word finishes the sentence?",
-                    display: parts.map((w, j) => j === pos ? "____" : w).join(" ") + ".",
-                    speak: sentence,
-                    choices: questShuffle([missing, ...distractors], rng),
-                    answer: missing
+                    display: item.sentence,
+                    speak: item.sentence.replace("___", item.answer),
+                    choices: questShuffle(item.choices, rng),
+                    answer: item.answer
                 });
             }
         }
@@ -351,6 +452,8 @@ function showQuestQuestion() {
         `  Question ${questState.index + 1} of ${questState.quest.questions.length}`;
     questEls["quest-prompt"].textContent = q.prompt;
     questEls["quest-display"].textContent = q.display;
+    questEls["quest-display"].classList.toggle(
+        "quest-display-long", String(q.display).length > 18);
     questEls["quest-feedback"].textContent = "";
     questEls["quest-next"].style.display = "none";
     questEls["quest-built"].textContent = "";
@@ -359,7 +462,8 @@ function showQuestQuestion() {
     if (q.type === "choice") {
         q.choices.forEach(choice => {
             const btn = document.createElement("button");
-            btn.className = "quest-choice" + (q.bigChoices ? " quest-choice-big" : "");
+            btn.className = "quest-choice" + (q.bigChoices ? " quest-choice-big" : "")
+                + (String(choice).length > 7 ? " quest-choice-long" : "");
             btn.textContent = choice;
             btn.addEventListener("click", () => answerQuest(choice, btn));
             questEls["quest-choices"].appendChild(btn);
@@ -367,19 +471,19 @@ function showQuestQuestion() {
     } else {
         q.tiles.forEach(tile => {
             const btn = document.createElement("button");
-            btn.className = "quest-choice quest-tile";
+            btn.className = "quest-choice quest-tile"
+                + (String(tile).length > 7 ? " quest-choice-long" : "");
             btn.textContent = tile;
             btn.addEventListener("click", () => {
                 btn.disabled = true;
                 btn.classList.add("quest-tile-used");
                 questState.built.push(tile);
-                questEls["quest-built"].textContent =
-                    questState.built.join(q.sentence ? " " : "");
-                const targetLength = q.sentence
-                    ? q.answer.split(" ").length
-                    : q.answer.length;
-                if (questState.built.length === targetLength) {
-                    answerQuest(questState.built.join(q.sentence ? " " : ""), null);
+                const builtText = q.sentence
+                    ? questState.built.join(" ").replace(" .", ".")
+                    : questState.built.join("");
+                questEls["quest-built"].textContent = builtText;
+                if (questState.built.length === q.tiles.length) {
+                    answerQuest(builtText, null);
                 }
             });
             questEls["quest-choices"].appendChild(btn);
@@ -513,3 +617,11 @@ function questBackToDashboard() {
 }
 questEls["quest-back"].addEventListener("click", questBackToDashboard);
 questEls["quest-result-back"].addEventListener("click", questBackToDashboard);
+
+// Top-left back button: from a quest or the result it returns to
+// the quest choices; from the choices it returns to the dashboard.
+document.getElementById("quest-top-back").addEventListener("click", () => {
+    const onBoard = questEls["quest-board"].style.display !== "none";
+    if (onBoard) questBackToDashboard();
+    else openQuestBoard();
+});
