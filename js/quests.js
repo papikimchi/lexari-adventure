@@ -58,17 +58,18 @@ const QUEST_WORDS = {
         ["mule","🫏"],["name","🏷️"],["game","🎮"],["ride","🚴"],["nose","👃"],
         ["rain","🌧️"],["train","🚂"],["read","📖"],["boat","⛵"],["beach","🏖️"],
         ["baby","👶"],["goat","🐐"],["gold","🥇"],["gate","🚪"],["light","💡"],
-        ["night","🌃"],["leaf","🍃"],["lemon","🍋"],["key","🔑"],["bee","🐝"]
+        ["night","🌃"],["leaf","🍃"],["lemon","🍋"],["key","🔑"],["bee","🐝"],
+        ["garden","🌻"],["rabbit","🐰"],["window","🪟"],["yellow","🟡"],["tiger","🐯"],["apple","🍎"],["happy","😊"],["water","💧"],["school","🏫"],["monkey","🐵"]
     ],
     // Stage 4 (rank 7): soft c/g, r-controlled vowels, longer
     // card words, plus garden, rabbit, window, yellow, tiger.
     4: [
         ["city","🏙️"],["circle","⭕"],["circus","🎪"],["cereal","🥣"],["celery","🥬"],
         ["giant","🧌"],["giraffe","🦒"],["gems","💎"],["gym","🏋️"],["bird","🐦"],
-        ["girl","👧"],["horse","🐴"],["monkey","🐵"],["money","💰"],["dolphin","🐬"],
-        ["elephant","🐘"],["jacket","🧥"],["jellyfish","🪼"],["concert","🎵"],["garden","🌻"],
-        ["rabbit","🐰"],["window","🪟"],["yellow","🟡"],["tiger","🐯"],["apple","🍎"],
-        ["happy","😊"],["water","💧"],["school","🏫"],["mouth","👄"],["lunch","🍱"],
+        ["girl","👧"],["horse","🐴"],["money","💰"],["dolphin","🐬"],
+        ["elephant","🐘"],["jacket","🧥"],["jellyfish","🪼"],["concert","🎵"],
+        
+        ["mouth","👄"],["lunch","🍱"],
         ["koala","🐨"],["insects","🐜"],["igloo","🧊"],["guitar","🎸"],["farmer","🧑‍🌾"],
         ["park","🌳"],["shark","🦈"],["fork","🍴"],["corn","🌽"],["storm","⛈️"]
     ],
@@ -82,24 +83,34 @@ const QUEST_WORDS = {
         ["penguin","🐧"],["dinosaur","🦕"],["umbrella","☂️"],["elephant","🐘"],["jellyfish","🪼"],
         ["banana","🍌"],["camera","📷"],["holiday","🏖️"],["computer","💻"],["hospital","🏥"],
         ["volcano","🌋"],["kangaroo","🦘"],["crocodile","🐊"],["helicopter","🚁"],["watermelon","🍉"],
-        ["chocolate","🍫"],["strawberry","🍓"],["pineapple","🍍"],["vegetable","🥕"],["alligator","🐊"]
+        ["chocolate","🍫"],["strawberry","🍓"],["pineapple","🍍"],["vegetable","🥕"],["octopus","🐙"]
     ]
 };
 
-// Sentences grow longer at every stage:
-// stage 1: 4-5 words, stage 2: 5-6, stage 3: 6-7,
-// stage 4: 7-8, stage 5: 8-10 with joining words.
+// Sentences by word count. Rank 4 builds 3-word sentences;
+// each rank adds a little length, reaching grade 1 sentences
+// of 9-10 words at rank 20.
 const QUEST_SENTENCES = {
-    1: ["I see a cat.", "The dog is big.", "I can run fast.", "The sun is hot.", "I like jam.", "The pig is pink."],
-    2: ["The black cat can jump high.", "I see a frog in the grass.", "The fish can swim in the pool.", "My friend has a red crayon.", "The clown has a big crown.", "We drink milk with our bread."],
-    3: ["The baby goat plays by the lake.", "I ride my bike to the beach.", "The lion has a big mane.", "We read a book at home tonight.", "The train goes over the bridge slowly.", "My mate has a kite and a cake."],
-    4: ["The giraffe eats leaves in the garden.", "My friend rides a bike to school every day.", "The monkey eats a banana by the window.", "We play in the sand at the beach together.", "The dolphin jumps high over the blue water.", "A yellow bird sings in the tall tree."],
-    5: ["The dragon guards the treasure in the old castle.", "We read adventure books together in the quiet library.", "A butterfly lands on a flower in the warm morning.", "Please remember to bring your umbrella because it may rain.", "Our journey begins with a map and a big question.", "The elephant and the giraffe drink water by the mountain."]
+    3: ["Cats can run.", "Dogs are big.", "I like jam.", "Pigs are pink.", "Birds can fly.", "Fish can swim."],
+    4: ["I see a cat.", "The dog is big.", "I can run fast.", "The sun is hot.", "I like red jam.", "The pig is pink."],
+    5: ["The black cat can jump.", "I see a big tree.", "The bird can fly high.", "We swim in the pool.", "The king has a crown.", "I drink cold milk today."],
+    6: ["The frog can jump very high.", "My friend has a red crayon.", "The clown has a big crown.", "We drink milk with our bread.", "I see a fish in the pool.", "The black dog runs in the grass."],
+    7: ["The baby goat plays by the lake.", "I ride my bike to the beach.", "We read a book at home tonight.", "My mate has a kite and cake.", "The train goes over the bridge slowly.", "The lion has a big golden mane."],
+    8: ["The giraffe eats green leaves in the garden.", "My friend rides a bike to school today.", "The monkey eats a banana by the window.", "We play in the sand at the beach.", "The dolphin jumps high over the blue water.", "A yellow bird sings in the tall tree."],
+    9: ["The dragon guards the treasure in the old castle.", "We read adventure books together in the quiet library.", "A butterfly lands on a flower in the morning.", "Our journey begins with a map and a question.", "The elephant and giraffe drink water by the mountain.", "My friend and I play together in the garden."],
+    10: ["Please remember to bring your umbrella because it may rain.", "The rabbit hops through the garden and eats a carrot.", "We can see a rainbow over the mountain after rain.", "My teacher reads a story about a brave little dragon.", "The monkey and the elephant play together near the river.", "I put my book and crayons in my bag for school."]
 };
 
 // Missing-word writing questions are curated so only one choice
 // makes a sensible, correct sentence.
 const QUEST_MISSING_WORD = {
+    0: [
+        { sentence: "Cats can ___.", answer: "run", choices: ["run", "hot", "cat"] },
+        { sentence: "Dogs are ___.", answer: "big", choices: ["big", "run", "cat"] },
+        { sentence: "Birds can ___.", answer: "fly", choices: ["fly", "hot", "dog"] },
+        { sentence: "Fish can ___.", answer: "swim", choices: ["swim", "big", "cat"] },
+        { sentence: "Pigs are ___.", answer: "pink", choices: ["pink", "jump", "dog"] }
+    ],
     1: [
         { sentence: "I ___ a cat.", answer: "see", choices: ["see", "is", "can"] },
         { sentence: "The dog ___ big.", answer: "is", choices: ["is", "are", "am"] },
@@ -137,13 +148,35 @@ const QUEST_MISSING_WORD = {
     ]
 };
 
+// Phonics band for the word bank (1-5), while sentence length,
+// word length and numeracy range climb every single rank.
 function questStageForRank(rank) {
-    const r = Math.max(1, Number(rank) || 1);
-    if (r <= 4) return 1;
-    if (r === 5) return 2;
-    if (r === 6) return 3;
-    if (r === 7) return 4;
+    const r = Math.min(20, Math.max(4, Number(rank) || 4));
+    if (r <= 6) return 1;
+    if (r <= 9) return 2;
+    if (r <= 12) return 3;
+    if (r <= 15) return 4;
     return 5;
+}
+
+// Sentence length in words: rank 4 = 3 words, rank 20 = 9-10.
+function questSentenceWords(rank) {
+    const r = Math.min(20, Math.max(4, Number(rank) || 4));
+    const table = { 4:3, 5:3, 6:4, 7:4, 8:5, 9:5, 10:6, 11:6,
+                    12:6, 13:7, 14:7, 15:7, 16:8, 17:8, 18:8, 19:9, 20:10 };
+    return table[r];
+}
+
+// Longest word a rank is asked to read/spell.
+function questMaxWordLength(rank) {
+    const r = Math.min(20, Math.max(4, Number(rank) || 4));
+    if (r <= 5) return 3;
+    if (r <= 7) return 4;
+    if (r <= 8) return 5;
+    if (r <= 11) return 6;
+    if (r <= 13) return 7;
+    if (r <= 16) return 8;
+    return 11;
 }
 
 function questShuffle(list, rng) {
@@ -159,105 +192,73 @@ function questPick(list, n, rng) {
     return questShuffle(list, rng).slice(0, n);
 }
 
-// Simple numeracy, same five stages (rank 4 is the base):
-//   Stage 1  count 1-5, tap the number
-//   Stage 2  count to 10, picture addition, number after
-//   Stage 3  add/subtract within 10, number before/after
-//   Stage 4  grade 1: within 20, missing number
-//   Stage 5  grade 2: within 100, groups (early multiplication), word problems
-function buildNumeracyQuestions(stage, rng) {
+// Numeracy climbs rank by rank: number recognition, adding
+// and subtracting. Numbers stay within 100 up to rank 19;
+// rank 20 reaches 1000.
+function questNumeracyMax(rank) {
+    const r = Math.min(20, Math.max(4, Number(rank) || 4));
+    const table = { 4:5, 5:10, 6:10, 7:20, 8:20, 9:30, 10:40, 11:50,
+                    12:60, 13:70, 14:80, 15:90, 16:100, 17:100,
+                    18:100, 19:100, 20:1000 };
+    return table[r];
+}
+
+function buildNumeracyQuestions(rank, rng) {
+    const r = Math.min(20, Math.max(4, Number(rank) || 4));
+    const max = questNumeracyMax(r);
     const questions = [];
-    const num = (min, max) => min + Math.floor(rng() * (max - min + 1));
+    const num = (min, hi) => min + Math.floor(rng() * (hi - min + 1));
     const things = ["🍎", "⭐", "🐶", "🎈", "🍓", "🦋"];
-    const choicesFor = (answer, spread) => {
+    const choicesFor = (answer) => {
+        const spread = Math.max(1, Math.round(max / 10));
         const set = new Set([answer]);
         while (set.size < 3) {
             const c = answer + num(-spread, spread);
-            if (c >= 0) set.add(c);
+            if (c >= 0 && c !== answer) set.add(c);
         }
         return questShuffle([...set].map(String), rng);
     };
-    const add = (prompt, display, speak, answer, spread = 2) => questions.push({
+    const add = (prompt, display, speak, answer) => questions.push({
         type: "choice", prompt, display, speak,
-        choices: choicesFor(answer, spread), answer: String(answer)
+        choices: choicesFor(answer), answer: String(answer)
     });
 
     for (let i = 0; i < 5; i++) {
         const thing = things[num(0, things.length - 1)];
-        if (stage === 1) {
-            const n = num(1, 5);
-            if (i % 2 === 0) {
-                add("Count! How many do you see?", thing.repeat(n),
-                    "Count them. How many do you see?", n, 1);
+        const kind = i % 5;
+        if (kind === 0 && r <= 6) {
+            const n = num(1, Math.min(max, 10));
+            add("Count! How many do you see?", thing.repeat(n),
+                "Count them. How many do you see?", n);
+        } else if (kind === 0 || kind === 3) {
+            // Number recognition: hear it, tap it / read it
+            const n = r >= 20 ? num(101, 1000) : num(1, max);
+            if (kind === 0) {
+                add("Tap the number you hear.", "🔢", `Tap the number ${n}.`, n);
             } else {
-                add("Tap the number you hear.", "🔢",
-                    `Tap the number ${n}.`, n, 1);
+                const before = rng() < 0.5 && n > 1;
+                add(before ? "What number comes before?" : "What number comes after?",
+                    before ? `___, ${n}` : `${n}, ___`,
+                    `What number comes ${before ? "before" : "after"} ${n}?`,
+                    before ? n - 1 : n + 1);
             }
-        } else if (stage === 2) {
-            if (i % 3 === 0) {
-                const n = num(4, 10);
-                add("Count! How many do you see?", thing.repeat(n),
-                    "Count them. How many do you see?", n);
-            } else if (i % 3 === 1) {
-                const a = num(1, 5), b = num(1, 5);
+        } else if (kind === 1 || kind === 4) {
+            const a = num(1, Math.max(2, Math.floor(max * 0.7)));
+            const b = num(1, Math.max(1, max - a));
+            if (r <= 6 && kind === 1) {
+                const x = num(1, 5), y = num(1, 5);
                 add("How many altogether?",
-                    `${thing.repeat(a)} + ${thing.repeat(b)}`,
-                    `${a} plus ${b}. How many altogether?`, a + b);
+                    `${thing.repeat(x)} + ${thing.repeat(y)}`,
+                    `${x} plus ${y}. How many altogether?`, x + y);
             } else {
-                const n = num(2, 9);
-                add("What number comes after?", `${n}, ___`,
-                    `What number comes after ${n}?`, n + 1);
-            }
-        } else if (stage === 3) {
-            if (i % 3 === 0) {
-                const a = num(2, 6), b = num(1, 4);
                 add("Add the numbers.", `${a} + ${b} = ___`,
                     `${a} plus ${b} equals what?`, a + b);
-            } else if (i % 3 === 1) {
-                const a = num(5, 10), b = num(1, 4);
-                add("Take away.", `${a} − ${b} = ___`,
-                    `${a} take away ${b} equals what?`, a - b);
-            } else {
-                const n = num(3, 10);
-                add("What number comes before?", `___, ${n}`,
-                    `What number comes before ${n}?`, n - 1);
-            }
-        } else if (stage === 4) {
-            if (i % 3 === 0) {
-                const a = num(4, 12), b = num(2, 8);
-                add("Add the numbers.", `${a} + ${b} = ___`,
-                    `${a} plus ${b} equals what?`, a + b, 3);
-            } else if (i % 3 === 1) {
-                const a = num(8, 18), b = num(2, 7);
-                add("Take away.", `${a} − ${b} = ___`,
-                    `${a} take away ${b} equals what?`, a - b, 3);
-            } else {
-                const a = num(3, 9), total = a + num(2, 8);
-                add("What number is missing?", `${a} + ___ = ${total}`,
-                    `${a} plus what equals ${total}?`, total - a, 3);
             }
         } else {
-            if (i % 4 === 0) {
-                const a = num(15, 60), b = num(9, 35);
-                add("Add the numbers.", `${a} + ${b} = ___`,
-                    `${a} plus ${b} equals what?`, a + b, 5);
-            } else if (i % 4 === 1) {
-                const a = num(30, 90), b = num(11, 29);
-                add("Take away.", `${a} − ${b} = ___`,
-                    `${a} take away ${b} equals what?`, a - b, 5);
-            } else if (i % 4 === 2) {
-                const groups = num(2, 5), each = num(2, 5);
-                add("How many altogether?",
-                    Array(groups).fill(thing.repeat(each)).join("  "),
-                    `${groups} groups of ${each}. How many altogether?`,
-                    groups * each, 4);
-            } else {
-                const a = num(8, 25), b = num(4, 15);
-                add("Read and solve.",
-                    `You have ${a} stickers. You get ${b} more. How many now?`,
-                    `You have ${a} stickers. You get ${b} more. How many now?`,
-                    a + b, 5);
-            }
+            const a = num(Math.max(2, Math.floor(max * 0.3)), max);
+            const b = num(1, a - 1);
+            add("Take away.", `${a} − ${b} = ___`,
+                `${a} take away ${b} equals what?`, a - b);
         }
     }
     return questions;
@@ -266,24 +267,26 @@ function buildNumeracyQuestions(stage, rng) {
 // Build one quest: 5 questions for a skill at a rank.
 // Question types rotate so a quest never feels like one drill repeated.
 function buildQuest(skill, rank, rng = Math.random) {
-    const stage = questStageForRank(rank);
+    const r = Math.min(20, Math.max(4, Number(rank) || 4));
+    const stage = questStageForRank(r);
     if (skill === "numeracy") {
-        return { skill, stage, questions: buildNumeracyQuestions(stage, rng) };
+        return { skill, stage, rank: r, questions: buildNumeracyQuestions(r, rng) };
     }
-    const words = questPick(QUEST_WORDS[stage], 5, rng);
-    const sentences = questPick(QUEST_SENTENCES[stage], 5, rng);
+    const bank = QUEST_WORDS[stage].filter(w => w[0].length <= questMaxWordLength(r));
+    const words = questPick(bank.length >= 5 ? bank : QUEST_WORDS[stage], 5, rng);
+    const sentences = questPick(QUEST_SENTENCES[questSentenceWords(r)], 5, rng);
     const questions = [];
 
     words.forEach(([word, emoji], i) => {
-        const others = questPick(QUEST_WORDS[stage].filter(w => w[0] !== word), 2, rng);
+        const others = questPick(bank.filter(w => w[0] !== word), 2, rng);
 
         if (skill === "reading") {
-            if (stage >= 3 && i % 2 === 1) {
-                const sentence = stage === 3
-                    ? `I see a ${word} today.`
-                    : stage === 4
-                        ? `The ${word} is near the school.`
-                        : `I can see a ${word} and it makes me smile.`;
+            if (r >= 6 && i % 2 === 1) {
+                const sentence = r <= 8 ? `I see a ${word}.`
+                    : r <= 11 ? `I see a ${word} today.`
+                    : r <= 14 ? `I can see a ${word} near school.`
+                    : r <= 17 ? `I can see a ${word} and smile.`
+                    : `I can see a ${word} and it makes me smile.`;
                 questions.push({
                     type: "choice",
                     prompt: "Read the sentence. Tap the picture.",
@@ -305,9 +308,9 @@ function buildQuest(skill, rank, rng = Math.random) {
                 });
             }
         } else if (skill === "phonics") {
-            if (stage === 1 || i % 2 === 0) {
+            if (r <= 5 || i % 2 === 0) {
                 // Missing-letter spelling: c _ t
-                const pos = stage === 1 ? 1 : Math.floor(rng() * word.length);
+                const pos = r <= 7 ? Math.floor(word.length / 2) : Math.floor(rng() * word.length);
                 const missing = word[pos];
                 const letters = questShuffle(
                     [missing, ...questPick("abcdefghijklmnopqrstuvwxyz".split("").filter(l => l !== missing), 2, rng)],
@@ -347,7 +350,7 @@ function buildQuest(skill, rank, rng = Math.random) {
                     sentence: true
                 });
             } else {
-                const item = questPick(QUEST_MISSING_WORD[stage], 1, rng)[0];
+                const item = questPick(QUEST_MISSING_WORD[r <= 4 ? 0 : stage], 1, rng)[0];
                 questions.push({
                     type: "choice",
                     prompt: "Which word finishes the sentence?",
@@ -360,7 +363,7 @@ function buildQuest(skill, rank, rng = Math.random) {
         }
     });
 
-    return { skill, stage, questions };
+    return { skill, stage, rank: r, questions };
 }
 
 // Exposed for local tests and the teacher preview.
